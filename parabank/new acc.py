@@ -18,13 +18,13 @@ driver.maximize_window()
 wait = WebDriverWait(driver, 10)
 
 # Click Open New Account
-open_account = wait.until(EC.element_to_be_clickable((By.XPATH, "//a[text()='Open New Account']"))).click()
+open_account = wait.until(EC.element_to_be_clickable((By.XPATH,"(//*[contains(text(),'Open New Account')][1])"))).click()
 
 # Click Open New Account
 wait.until(EC.element_to_be_clickable((By.LINK_TEXT, "Open New Account"))).click()
 
 # Select Account Type - CHECKING
-account_type = wait.until(EC.presence_of_element_located((By.ID, "type")))
+account_type = wait.until(EC.presence_of_element_located((By.XPATH,"//*[@id='type']")))
 Select(account_type).select_by_visible_text("CHECKING")
 
 # Select Account Type - Saving
@@ -32,7 +32,7 @@ Select(account_type).select_by_visible_text("CHECKING")
 #Select(account_type).select_by_visible_text("SAVING")
 
 # Select Existing Account - 16341
-existing_account = wait.until(EC.presence_of_element_located((By.ID, "fromAccountId")))
+existing_account = wait.until(EC.presence_of_element_located((By.XPATH,"//*[@class='input'][2]")))
 Select(existing_account).select_by_visible_text("16341")
 
 # Click OPEN NEW ACCOUNT
